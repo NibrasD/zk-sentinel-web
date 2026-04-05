@@ -1,0 +1,20 @@
+[package]
+name = "zk-sentinel"
+version.workspace = true
+edition.workspace = true
+description.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+sentinel-core = { path = "../crates/sentinel-core" }
+sentinel-circom = { path = "../crates/sentinel-circom" }
+sentinel-solidity = { path = "../crates/sentinel-solidity" }
+sentinel-fuzzer = { path = "../crates/sentinel-fuzzer" }
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

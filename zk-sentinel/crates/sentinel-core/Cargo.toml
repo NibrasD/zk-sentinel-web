@@ -1,0 +1,13 @@
+[package]
+name = "sentinel-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ark-ff.workspace = true
+ark-bn254.workspace = true
+num-bigint.workspace = true
+chrono = "0.4"

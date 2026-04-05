@@ -1,0 +1,5 @@
+{
+  "name": "ZK-Sentinel Web",
+  "description": "A web frontend for ZK-Sentinel, a powerful zero-knowledge circuit security analysis tool.",
+  "requestFramePermissions": []
+}

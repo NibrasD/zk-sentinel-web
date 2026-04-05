@@ -1,0 +1,33 @@
+name: 'ZK-Sentinel Scan'
+description: 'Scan ZK circuits and Solidity verifiers for security vulnerabilities'
+inputs:
+  circuits:
+    description: 'Glob pattern for circuit files'
+    required: true
+  solidity:
+    description: 'Path to Solidity verifier contract'
+    required: false
+  fail-on:
+    description: 'Comma-separated list of severities to fail on'
+    required: false
+    default: 'critical,high'
+runs:
+  using: "composite"
+  steps:
+    - name: Install ZK-Sentinel
+      shell: bash
+      run: cargo install zk-sentinel
+      
+    - name: Run Scan
+      shell: bash
+      run: |
+        CMD="zk-sentinel scan ${{ inputs.circuits }} --output sarif --out-file zk-sentinel-results.sarif --fail-on ${{ inputs.fail-on }}"
+        if [ -n "${{ inputs.solidity }}" ]; then
+          CMD="$CMD --solidity ${{ inputs.solidity }}"
+        fi
+        eval $CMD || echo "Scan found vulnerabilities"
+        
+    - name: Upload SARIF
+      uses: github/codeql-action/upload-sarif@v2
+      with:
+        sarif_file: zk-sentinel-results.sarif

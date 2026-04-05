@@ -1,0 +1,25 @@
+name: ZK Security Scan
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Build ZK-Sentinel
+        run: cargo build --release
+        
+      - name: Run ZK-Sentinel on fixtures
+        run: |
+          ./target/release/zk-sentinel scan tests/fixtures/underconstrained_transfer.circom --output sarif --out-file results.sarif || true
+          
+      - name: Upload SARIF file
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: results.sarif

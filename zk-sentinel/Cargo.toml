@@ -1,0 +1,31 @@
+[workspace]
+members = [
+    "crates/sentinel-core",
+    "crates/sentinel-circom",
+    "crates/sentinel-solidity",
+    "crates/sentinel-fuzzer",
+    "cli"
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+description = "CLI tool for ZK circuit security analysis"
+homepage = "https://github.com/zk-sentinel/zk-sentinel"
+repository = "https://github.com/zk-sentinel/zk-sentinel"
+license = "MIT"
+keywords = ["ethereum", "security", "zero-knowledge", "circom", "audit"]
+categories = ["development-tools", "cryptography"]
+
+[workspace.dependencies]
+clap = { version = "=4.4.18", features = ["derive"] }
+thiserror = "1"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ark-ff = "0.4"
+ark-bn254 = "0.4"
+num-bigint = "0.4"
+tracing = "0.1"
+tracing-subscriber = "0.3"
